@@ -1,0 +1,40 @@
+# Configuración de Netlify para BEATLY
+
+[build]
+  # Comando que se ejecutará para construir el sitio
+  command = "npm run build"
+  
+  # Directorio que contiene los archivos estáticos después del build
+  publish = "dist"
+
+# Configuración para SPA (Single Page Application)
+# Redirige todas las rutas al index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Headers de seguridad
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Cache para assets estáticos
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Configuración para fuentes
+[[headers]]
+  for = "/*.woff2"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Variables de entorno (ejemplo)
+# [build.environment]
+#   NODE_VERSION = "18"
